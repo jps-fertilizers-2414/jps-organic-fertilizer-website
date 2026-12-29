@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JPS Super Organic Fertilizer Pvt. Ltd. - Organic fertilizer inquiries via WhatsApp." />
+  <title>JPS Super Organic Fertilizer Pvt. Ltd.</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f7f2; color: #1f2d1f; text-align: center; padding: 24px 16px; }
+    .card { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 18px; padding: 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .logo-circle { width: 120px; height: 120px; margin: 0 auto 14px; border-radius: 50%; overflow: hidden; border: 3px solid #2e7d32; background: #e8f5e9; }
+    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { margin: 0 0 18px; font-size: 22px; color: #1b5e20; }
+    .product-box { border: 1px solid #dce7dc; border-radius: 14px; padding: 14px; margin-bottom: 18px; background: #fafdfb; }
+    .product-img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; background: #fff; }
+    .price { font-size: 20px; font-weight: bold; color: #2e7d32; margin: 10px 0 4px; }
+    label { display: block; text-align: left; font-size: 14px; font-weight: bold; margin: 12px 0 6px; }
+    select, input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid #c7d4c7; font-size: 15px; }
+    .btn { display: block; width: 100%; box-sizing: border-box; margin-top: 16px; padding: 13px 16px; border-radius: 12px; background: #25d366; color: #fff; font-size: 16px; font-weight: bold; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-circle">
+      <img src="https://via.placeholder.com/240x240/2e7d32/ffffff?text=JPS" alt="JPS Super Organic Fertilizer Logo" />
+    </div>
+    <h1>JPS Super Organic Fertilizer Pvt. Ltd.</h1>
+
+    <div class="product-box">
+      <img class="product-img" src="https://via.placeholder.com/500x320/fafdfb/1b5e20?text=300g+Pouch" alt="300g pouch" />
+      <div class="price" id="priceDisplay">300g pouch - ₹30</div>
+    </div>
+
+    <label for="packSelect">Select Packing</label>
+    <select id="packSelect" onchange="updatePrice()">
+      <option value="300g pouch" data-price="₹30">300g pouch (₹30)</option>
+      <option value="1 kg" data-price="Inquiry">1 kg</option>
+      <option value="5 kg" data-price="Inquiry">5 kg</option>
+      <option value="25 kg" data-price="Inquiry">25 kg</option>
+      <option value="50 kg" data-price="Inquiry">50 kg</option>
+    </select>
+
+    <label for="qtyInput">Quantity</label>
+    <input id="qtyInput" type="number" min="1" value="1" />
+
+    <a id="waBtn" class="btn" href="#" target="_blank" rel="noopener">
+      Inquiry on WhatsApp (+91 8982301733)
+    </a>
+  </div>
+
+  <script>
+    const phone = "918982301733";
+    function updatePrice() {
+      const opt = document.getElementById("packSelect").selectedOptions[0];
+      document.getElementById("priceDisplay").textContent = `${opt.value} - ${opt.dataset.price}`;
+      updateWhatsApp();
+    }
+    function updateWhatsApp() {
+      const opt = document.getElementById("packSelect").selectedOptions[0];
+      const qty = document.getElementById("qtyInput").value || 1;
+      const msg = encodeURIComponent(
+        `Hello JPS Super Organic Fertilizer Pvt. Ltd., I would like to inquire about ${opt.value} (${opt.dataset.price}), Quantity: ${qty}.`
+      );
+      document.getElementById("waBtn").href = `https://wa.me/${phone}?text=${msg}`;
+    }
+    document.getElementById("qtyInput").addEventListener("input", updateWhatsApp);
+    updatePrice();
+  </script>
+</body>
+</html>
